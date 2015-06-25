@@ -12,7 +12,7 @@ Download and set up MySQL Workbench:
 
 [MySQL Workbench Download](http://dev.mysql.com/downloads/workbench/)
 
-Use [this script](https://github.com/ga-students/DS_BOS_04/blob/master/Lesson02/BDB-sql-2009-11-25.sql.zip) in the manner described [here](http://sabernerd.blogspot.com/2010/10/setting-up-database.html) to load all of the [Lahman Baseball Dataset](http://seanlahman.com/files/database/lahman-csv_2014-02-14.zip) into a MySQL DB.
+Use [this script](https://github.com/pburkard88/DS_BOS_06/blob/master/Lesson02/BDB-sql-2009-11-25.sql.zip) in the manner described [here](http://sabernerd.blogspot.com/2010/10/setting-up-database.html) to load all of the [Lahman Baseball Dataset](http://seanlahman.com/files/database/lahman-csv_2014-02-14.zip) into a MySQL DB.
 
 ##Queries
 Use the appropriate SQL queries to find answers to the following questions:
