@@ -23,7 +23,7 @@ Use the appropriate SQL queries to find answers to the following questions:
 4. Calculate the average batting average, RBIs, and home runs by position ever in major league baseball.  Only consider seasons where a player had at least 300 at-bats (AB).
 5. Return all player info for all players that won an MVP and a Gold Glove during their careers, along with the number of times they won each.
 6. Calculate the number of world series, division titles, and league championships for all teams.
-7. Calculate the average salary (relative to yearly average) of all MVPs ever in major league baseball.
+7. Calculate the average salary (as a percentage of yearly average) of all MVPs ever in major league baseball.
 8. Use the statistics available at [Baseball-Reference](http://www.baseball-reference.com/players/c/cabremi01.shtml) to add Miguel Cabrera's 2012 Triple Crown season to your Database.  Make sure to add the appropriate information to all relevant tables.
 
 Try to solve as many of these problems as you can.  Some might be quite complex, feel free to stop if you feel that you have a good handle on SQL.
