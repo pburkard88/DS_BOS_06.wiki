@@ -1,4 +1,6 @@
 ###Getting the 538 Data
+
+The 538model repo has been added to the Data section of the class repo for you, but if you would like to clone the original repo, you can find it at the location below.
 ```sh
 git clone https://github.com/jseabold/538model
 ```
