@@ -38,7 +38,7 @@ Try to solve as many of these problems as you can.  Some might be quite complex,
 
 1.
 
-```
+```sql
 SELECT m.nameFirst, m.nameLast, a.awardID, a.yearID, b.*, b.H/b.AB as battingAvg
 FROM AwardsPlayers a
 INNER JOIN Master m ON a.playerID = m.playerID
@@ -48,7 +48,7 @@ ORDER BY battingAvg DESC, b.RBI DESC, b.HR DESC;
 ```
 
 2.
-```
+```sql
 SELECT COUNT(*) as numWinners, a.awardID, pp.primaryPosition
 FROM AwardsPlayers a
 INNER JOIN Master m ON a.playerID = m.playerID
@@ -69,8 +69,8 @@ ORDER BY a.awardID, numWinners DESC;
 
 3.
 * Assuming award-winning players stuck with one team that year (seems to be true)
-** If not, could use same approach in 2 to come up with 'primary team'
-```
+* If not, could use same approach in 2 to come up with 'primary team'
+```sql
 SELECT COUNT(*) as numWinners, a.awardID, t.name
 FROM AwardsPlayers a
 INNER JOIN Master m ON a.playerID = m.playerID
@@ -82,7 +82,7 @@ ORDER BY a.awardID, numWinners DESC;
 ```
 
 4.
-```
+```sql
 SELECT AVG(b.H/b.AB) as avgAVG, AVG(b.RBI) as avgRBI, AVG(b.HR) as avgHR, CASE WHEN f.POS IN ('CF','LF','RF') THEN 'OF' ELSE f.POS END as position from Batting b
 INNER JOIN Fielding f
 ON b.playerID = f.playerID AND b.yearID = f.yearID
