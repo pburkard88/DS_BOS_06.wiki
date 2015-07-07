@@ -68,8 +68,8 @@ ORDER BY a.awardID, numWinners DESC;
 ```
 
 3.
-Assuming award-winning players stuck with one team that year (seems to be true)
-If not, could use same approach in 2 to come up with 'primary team'
+* Assuming award-winning players stuck with one team that year (seems to be true)
+** If not, could use same approach in 2 to come up with 'primary team'
 ```
 SELECT COUNT(*) as numWinners, a.awardID, t.name
 FROM AwardsPlayers a
