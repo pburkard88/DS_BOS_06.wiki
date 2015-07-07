@@ -32,3 +32,60 @@ Try to solve as many of these problems as you can.  Some might be quite complex,
 1. Your queries  
 2. Your results (truncated is fine for large resultsets)  
 3. A screenshot of your DB tables on either the command line or in MySQL Workbench
+
+
+## Sample Solutions
+
+1.
+
+```
+SELECT m.nameFirst, m.nameLast, a.awardID, a.yearID, b.*, b.H/b.AB as battingAvg
+FROM AwardsPlayers a
+INNER JOIN Master m ON a.playerID = m.playerID
+INNER JOIN Batting b ON a.playerID = b.playerID AND a.yearID = b.yearID
+WHERE a.awardID = 'Triple Crown'
+ORDER BY battingAvg DESC, b.RBI DESC, b.HR DESC;
+```
+
+2.
+```
+SELECT COUNT(*) as numWinners, a.awardID, pp.primaryPosition
+FROM AwardsPlayers a
+INNER JOIN Master m ON a.playerID = m.playerID
+INNER JOIN (
+	SELECT f.playerID, f.yearID, CASE WHEN f.POS IN ('CF','LF','RF') THEN 'OF' ELSE f.POS END as primaryPosition
+	FROM Fielding f
+	INNER JOIN (
+		SELECT playerID, yearID, MAX(G) as G
+		FROM Fielding
+		GROUP BY playerID, yearID)
+	mf ON f.playerID = mf.playerID AND f.yearID = mf.yearID AND f.G = mf.G
+	GROUP BY f.playerID, f.yearID, primaryPosition) pp
+ON a.playerID = pp.playerID AND a.yearID = pp.yearID
+WHERE a.awardID = 'Triple Crown' OR a.awardID = 'MVP'
+GROUP BY a.awardID, pp.primaryPosition
+ORDER BY a.awardID, numWinners DESC;
+```
+
+3.
+Assuming award-winning players stuck with one team that year (seems to be true)
+If not, could use same approach in 2 to come up with 'primary team'
+```
+SELECT COUNT(*) as numWinners, a.awardID, t.name
+FROM AwardsPlayers a
+INNER JOIN Master m ON a.playerID = m.playerID
+INNER JOIN Batting b ON a.playerID = b.playerID AND a.yearID = b.yearID
+INNER JOIN Teams t ON b.yearID = t.yearID AND b.teamID = t.teamID
+WHERE a.awardID = 'Triple Crown' OR a.awardID = 'MVP'
+GROUP BY a.awardID, t.name
+ORDER BY a.awardID, numWinners DESC;
+```
+
+4.
+```
+SELECT AVG(b.H/b.AB) as avgAVG, AVG(b.RBI) as avgRBI, AVG(b.HR) as avgHR, CASE WHEN f.POS IN ('CF','LF','RF') THEN 'OF' ELSE f.POS END as position from Batting b
+INNER JOIN Fielding f
+ON b.playerID = f.playerID AND b.yearID = f.yearID
+WHERE b.AB >= 300
+GROUP BY position;
+```
