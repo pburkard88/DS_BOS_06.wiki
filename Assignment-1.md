@@ -89,3 +89,68 @@ ON b.playerID = f.playerID AND b.yearID = f.yearID
 WHERE b.AB >= 300
 GROUP BY position;
 ```
+
+
+
+
+-- 5.
+```sql
+SELECT m.*, a.awardID, COUNT(*) AS numWins FROM AwardsPlayers a
+INNER JOIN (
+	SELECT DISTINCT a1.playerID
+	FROM AwardsPlayers a1
+	INNER JOIN (
+		SELECT DISTINCT playerID
+		FROM AwardsPlayers
+		WHERE awardID = 'MVP') a2
+	ON a1.playerID = a2.playerID
+	WHERE a1.awardID = 'Triple Crown') dw
+ON a.playerID = dw.playerID
+INNER JOIN Master m on a.playerID = m.playerID
+WHERE a.awardID = 'MVP' OR a.awardID = 'Triple Crown'
+GROUP BY a.playerID, a.awardID;
+```
+
+6.
+```sql
+SELECT mrn.mostRecentName,
+SUM(CASE WHEN t.DivWin = 'Y' THEN 1 ELSE 0 END) AS divisionWins,
+SUM(CASE WHEN t.LgWin = 'Y' THEN 1 ELSE 0 END) AS leagueWins,
+SUM(CASE WHEN t.WSWin = 'Y' THEN 1 ELSE 0 END) AS worldSeriesWins
+FROM Teams t
+INNER JOIN (
+	SELECT tt.teamID, tt.name AS mostRecentName
+    FROM Teams tt
+	INNER JOIN (
+		SELECT MAX(yearID) AS lastYear, teamID
+		FROM Teams
+		GROUP BY teamID) ly
+	ON tt.teamID = ly.teamID AND tt.yearID=ly.lastYear) mrn
+ON t.teamID = mrn.teamID
+GROUP BY t.teamID
+```
+
+7.
+```sql
+SELECT m.nameFirst, m.nameLast, a.yearID, s.salary, ys.avgSalary, s.salary / ys.avgSalary * 100 as percentOfAverageSalary from AwardsPlayers a
+INNER JOIN Salaries s ON a.playerID = s.playerID AND a.yearID = s.yearID
+INNER JOIN (
+	SELECT yearID, AVG(salary) as avgSalary from Salaries
+	GROUP BY yearID) ys
+ON a.yearID = ys.yearID
+LEFT JOIN Master m
+ON a.playerID = m.playerID
+WHERE awardID = 'MVP'
+```
+
+8.
+```sql
+INSERT INTO Batting 
+VALUES ("cabremi01", 2012,1,"FLO","NA",161,161,622,109,205,40,0,44,139,4,1,66,98,17,3,0,6,28,161);
+
+INSERT INTO AwardsPlayers
+VALUES("cabremi01","Triple Crown", 2012, "NL", null,null);
+
+INSERT INTO Fielding
+(etc.)
+```
