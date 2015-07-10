@@ -93,7 +93,7 @@ GROUP BY position;
 
 
 
--- 5.
+5.
 ```sql
 SELECT m.*, a.awardID, COUNT(*) AS numWins FROM AwardsPlayers a
 INNER JOIN (
