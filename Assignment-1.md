@@ -120,11 +120,11 @@ SUM(CASE WHEN t.WSWin = 'Y' THEN 1 ELSE 0 END) AS worldSeriesWins
 FROM Teams t
 INNER JOIN (
 	SELECT tt.teamID, tt.name AS mostRecentName
-    FROM Teams tt
+	FROM Teams tt
 	INNER JOIN (
-		SELECT MAX(yearID) AS lastYear, teamID
-		FROM Teams
-		GROUP BY teamID) ly
+		SELECT MAX(ttt.yearID) AS lastYear, ttt.teamID
+		FROM Teams ttt
+		GROUP BY ttt.teamID) ly
 	ON tt.teamID = ly.teamID AND tt.yearID=ly.lastYear) mrn
 ON t.teamID = mrn.teamID
 GROUP BY t.teamID
